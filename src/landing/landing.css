@@ -1,0 +1,23 @@
+/* ---------------------------------------------------------------------------
+   Landing-only base layer. Tokens, type and components all come from
+   `../styles/index.css`; this file adds nothing but the page-level behaviour a
+   long scrolling document needs and the app column does not.
+--------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  /* Anchors must clear the fixed 64px bar, plus breathing room. */
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The landing is a sheet on a field, same as the app column, so the page keeps
+   the canvas tone and the sheet edges stay visible at every width. */
+body {
+  background: rgb(var(--c-field));
+}

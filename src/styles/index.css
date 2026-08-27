@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   PrideClub / "Ledger" design tokens.
+   Palette: moss + vermilion on plaster. No glow, no gradient text.
+   Values are space separated RGB channels so Tailwind alpha modifiers work.
+--------------------------------------------------------------------------- */
+
+@layer base {
+  :root,
+  [data-theme="plaster"] {
+    color-scheme: light;
+
+    --c-field: 218 222 210;
+    --c-canvas: 236 238 231;
+    --c-leaf: 248 249 245;
+    --c-leaf-2: 255 255 255;
+    --c-edge: 213 217 204;
+    --c-edge-soft: 227 230 220;
+
+    --c-ink: 20 23 15;
+    --c-ink-2: 69 75 63;
+    --c-ink-3: 94 101 86;
+
+    /* Progress axis material. Not a third accent: ink held back to a wash, so
+       character points accumulate like ink in a register, not like an XP bar. */
+    --c-ink-wash: 221 224 213;
+
+    --c-moss: 53 86 44;
+    --c-moss-2: 76 117 65;
+    --c-moss-wash: 224 233 217;
+
+    --c-flare: 178 58 30;
+    --c-flare-wash: 245 225 218;
+
+    --c-on-accent: 248 249 245;
+
+    /* shadow tint follows the canvas hue, never pure black */
+    --sh: 34 40 26;
+  }
+
+  [data-theme="graphite"] {
+    color-scheme: dark;
+
+    --c-field: 15 17 14;
+    --c-canvas: 23 25 21;
+    --c-leaf: 30 33 28;
+    --c-leaf-2: 38 42 35;
+    --c-edge: 52 57 48;
+    --c-edge-soft: 42 46 38;
+
+    --c-ink: 233 235 227;
+    --c-ink-2: 169 175 161;
+    --c-ink-3: 142 149 135;
+
+    --c-ink-wash: 61 66 56;
+
+    --c-moss: 154 196 134;
+    --c-moss-2: 180 216 163;
+    --c-moss-wash: 35 43 32;
+
+    --c-flare: 235 123 95;
+    --c-flare-wash: 47 34 30;
+
+    --c-on-accent: 20 23 15;
+
+    --sh: 0 0 0;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    background: rgb(var(--c-field));
+  }
+
+  body {
+    min-height: 100%;
+    margin: 0;
+    background: rgb(var(--c-field));
+    color: rgb(var(--c-ink));
+    font-family: "Onest Variable", "Onest", system-ui, sans-serif;
+    font-size: 14.5px;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Browser surfaces we did not draw still belong to the design system. */
+  ::selection {
+    background: rgb(var(--c-moss) / 0.22);
+    color: rgb(var(--c-ink));
+  }
+
+  :where(input, textarea) {
+    caret-color: rgb(var(--c-moss));
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid rgb(var(--c-moss));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: rgb(var(--c-ink-3));
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-edge)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-edge));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  /* A "leaf" is the single panel primitive: hairline, no shadow. */
+  .leaf {
+    @apply rounded-lg border border-edge bg-leaf;
+  }
+
+  .leaf-inner {
+    @apply rounded-md border border-edgesoft bg-leaf2;
+  }
+
+  /* Small caps data label. Used beside values, never above a heading. */
+  .field-label {
+    @apply font-mono text-2xs uppercase tracking-field text-ink-3;
+  }
+
+  .num {
+    @apply font-mono tabular-nums tracking-tighter;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-edge;
+  }
+
+  .press {
+    @apply transition-transform duration-150 ease-enter active:scale-[0.985];
+  }
+
+  .no-bar {
+    scrollbar-width: none;
+  }
+
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .edge-fade-r {
+    mask-image: linear-gradient(to right, #000 0, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 86%, transparent 100%);
+  }
+
+  /* Hazard hatch for the catch window on the day scale. Legitimate here because
+     the surface under it is an actual measuring instrument, not decoration. */
+  .hatch-risk {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(var(--c-flare) / 0.14) 0,
+      rgb(var(--c-flare) / 0.14) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  }
+
+  /* Status mark reads as a struck seal, not a glowing badge: hairline plus a
+     single inset, never an outer shadow. */
+  .stamp {
+    @apply rounded-md border border-edge bg-leaf2;
+    box-shadow: inset 0 1px 0 0 rgb(var(--c-leaf-2)), inset 0 0 0 1px rgb(var(--sh) / 0.03);
+  }
+}
+
+@layer utilities {
+  .safe-b {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
